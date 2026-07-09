@@ -35,3 +35,7 @@ jloop:
   workspace: ${JLOOP_WORKSPACE:${user.dir}}
   # Allow the run-command tool. Set to false to disable shell execution.
   allow-commands: ${JLOOP_ALLOW_COMMANDS:true}
+  # Agent harness settings
+  agent:
+    # Max autonomous loop iterations before giving up
+    max-iterations: ${JLOOP_AGENT_MAX_ITERATIONS:10}
