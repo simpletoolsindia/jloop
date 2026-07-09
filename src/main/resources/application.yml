@@ -1,0 +1,37 @@
+spring:
+  ai:
+    openai:
+      # Ollama hosted API (OpenAI-compatible endpoint).
+      # Spring AI appends /v1/chat/completions to base-url, so
+      # https://ollama.com -> https://ollama.com/v1/chat/completions
+      base-url: ${OPENAI_BASE_URL:https://ollama.com}
+      api-key: ${OPENAI_API_KEY:33db64631eef4341982512a968abd7cc.2_gogz38_m6iRiSdfCX3C0-o}
+      chat:
+        options:
+          # Ollama model with tool-calling support. Override via OPENAI_MODEL.
+          model: ${OPENAI_MODEL:gemma4:31b}
+          temperature: 0.2
+
+logging:
+  level:
+    # App classes — show every tool call, request, and response
+    com.jloop: INFO
+    com.jloop.tool.FileTools: DEBUG
+    com.jloop.web.ChatController: INFO
+    # Spring AI internals — tool resolution, HTTP requests, model responses
+    org.springframework.ai: DEBUG
+    org.springframework.ai.tool: DEBUG
+    org.springframework.ai.chat.client: DEBUG
+    org.springframework.ai.chat.model: DEBUG
+    # HTTP client (shows actual request/response to Ollama if you need it)
+    # org.springframework.web.reactive.function.client: DEBUG
+
+server:
+  port: 8080
+
+jloop:
+  # Root directory the file tools are allowed to touch. Defaults to user.dir.
+  # Restrict in production to a sandboxed workspace.
+  workspace: ${JLOOP_WORKSPACE:${user.dir}}
+  # Allow the run-command tool. Set to false to disable shell execution.
+  allow-commands: ${JLOOP_ALLOW_COMMANDS:true}
